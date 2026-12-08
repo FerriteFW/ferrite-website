@@ -3,14 +3,26 @@
 Posts we want to write, roughly in no order. A post starts as a `draft: true` file in `src/blog/posts/` (see
 `POSTING.md`). How posts read: BLOG-STYLE.md.
 
-- **Why Ferrite is Rust(ing).** Drafted: `src/blog/posts/2026-11-01-why-rust.md`. The launch post.
-- **Why we test everything, and why we chase coverage.** The Rust post points ahead to this one. The numbers:
+- ~~**Ferrite is the community's firmware.** (Important: Alex, Dec 8, 2026.) Ferrite is built with the people
+  who use it, not handed down to them: testers running it on their own radios, bug reports and ideas from GitHub
+  and the Discord turned into fixes and features, people troubleshooting with us (the HF click, ferrite#313), and
+  contributors credited. It stays free for the people who own the radios; donations are never expected. The
+  issue-first way of contributing and why it gets fixes in faster; the stewards and the CLA's promise that the
+  project outlives any one person (archived means MIT). Modest: thank people, don't oversell. Numbers to refresh
+  before writing: 14.5k downloads in the first three weeks (Alex, Dec 8, 2026), Discord members (815 on Dec 7),
+  the Facebook group's members (536 on Dec 8; read by hand from the group: Facebook has no API for it), people who have opened
+  issues on ferrite (84), signed CLAs. The Facebook group is part of the community too: people helping each other
+  there, not only on our own channels.
+  Sources: `STEWARDS.md`, `CLA.md`, `CLA-SIGNED.md`, `ferrite/CONTRIBUTING.md`, `discord/NOTES.md` (private:
+  no names without their OK).~~ Published Dec 8, 2026 as "Ferrite is your firmware".
+- ~~**Why Ferrite is Rust(ing).** Drafted: `src/blog/posts/2026-11-01-why-rust.md`. The launch post.~~ Published Nov 15, 2026 ("Why Ferrite is Rust(ing)").
+- ~~**Why we test everything, and why we chase coverage.** The Rust post points ahead to this one. The numbers:
   3,924 host tests and about 97 % line coverage of the radio's code (build report, Oct 29), the 171-test simulator
   UI suite, the on-radio suites and the SDR transmit bench. Every change runs thousands of host tests, the full
   simulator UI suite and lints in CI, and the build report shows line coverage of the code that ships on the radio
   (97 % and up). Why: a radio can't be patched in the field easily, the bench round trip is slow, and transmit is
   safety-relevant; what coverage doesn't tell you (on-radio and RF tests, the hand checks). Sources: the build
-  report (`ferrite/tools/buildreport.py`), `.forgejo/workflows/release.yml`, `docs/test-plan/`.
+  report (`ferrite/tools/buildreport.py`), `.forgejo/workflows/release.yml`, `docs/test-plan/`.~~ Published Nov 24, 2026 as "QRM by design: how we torture-test Ferrite".
 - **How much the RT-950 Pro's audio path can carry: faster data modes.** What limits the radio's transmit and
   receive bandwidth, what we found on the bench (the filter bypass and equaliser on transmit, the receive route
   that steps around the board's filters) and what that could open up later. Bench results only: careful to say
@@ -64,7 +76,7 @@ Posts we want to write, roughly in no order. A post starts as a `draft: true` fi
   to one trap instruction, the fault handler puts the radio in a safe state with the transmitter off; the fault's
   address kept for the cable log; the transmit timeout. Sources: `docs/firmware-design.md`, the TX and
   fault rules in `docs/manual/`, `docs/archive/fw-rs-size-comparison.md` (panics).
-- **Ferrite by the numbers.** The measured results that were on the Features page (cut Oct 29, Alex: features are
+- **Ferrite by the numbers.** (The resting current is done: "Because mAh count", Nov 17, 2026. APRS and transmit power remain.) The measured results that were on the Features page (cut Oct 29, Alex: features are
   for the cool features, numbers go in a blog post): resting current 64.7 vs 18.6 mA (107 h), APRS decoding against
   Dire Wolf off the air and on the WA8LMF CD (and the published "Battle of the TNCs" table), transmit power level by
   level against stock. Sources: `docs/showcase/`, `docs/research/tx-power.md`; the cut section is in git
