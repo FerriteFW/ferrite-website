@@ -34,7 +34,7 @@ issue and I build it in with the rest; it gets in faster, and you get the credit
 The Colour theme (one colour on black, in a colour you pick) was someone's issue. So was the taller waterfall on the
 band scope, and the European ACARS frequencies.
 
-![Home in the Colour theme, Ultraviolet](/img/blog/home-ultraviolet.webp)
+![Home in the Colour theme, Ultraviolet]({{ "/img/blog/home-ultraviolet.webp" | wwwUrl }})
 
 Not every idea makes it in, or not right away. More modes will come, but each one costs memory and flash, and the
 radio doesn't have much of either. And ease of use is the most important thing, so a feature has to fit without

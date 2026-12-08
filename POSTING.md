@@ -21,7 +21,7 @@ The post, in Markdown.
 - Put titles and summaries in quotes (a colon in them breaks the front matter otherwise).
 - `draft: true` keeps the post out of the production build. Take the line out (or set `false`) to publish.
 - Links to the other sites: `{{ site.urls.blog }}`, `{{ site.urls.console }}`, `{{ site.urls.manual }}`, `{{ site.discord }}`. Main-site pages: `{{ "/download/" | wwwUrl }}`.
-- Images: put them in `src/img/blog/` and link `/img/blog/name.webp`. Only the radio's screen (simulator frames), as on the rest of the site.
+- Images: put them in `src/img/blog/` and link `{{ "/img/blog/name.webp" | wwwUrl }}` (images live on the main site; a plain `/img/...` breaks on the blog's own domain). Only the radio's screen (simulator frames), as on the rest of the site.
 
 ## Preview
 
