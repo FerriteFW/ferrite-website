@@ -62,6 +62,10 @@
       <p>Free radio firmware, with its source public, under the
         <a href="{{ '/licence/' | wwwUrl }}">{{ site.licence.name }}</a>
         (<a href="{{ site.licence.url }}">full text</a>). Copyright 2026 {{ site.licence.holder }}.</p>
+      {%- if site.SUPPORT_URL %}
+      <p class="foot-coffee"><a href="{{ site.SUPPORT_URL }}"><img src="{{ '/img/bmc-button.png' | wwwUrl }}"
+        width="160" height="45" alt="Buy me a coffee"></a></p>
+      {%- endif %}
     </div>
     <ul class="foot-links">
       <li><a href="{{ site.discord }}">Discord</a>: help and questions</li>

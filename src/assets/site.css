@@ -68,6 +68,8 @@ a:hover { text-decoration-thickness: 2px; }
 .brand-small .logo { width: 22px; height: 22px; }
 .brand-small span { font-size: 18px; }
 .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.foot-coffee { margin-top: 14px; }
+.foot-coffee img { display: block; }
 .fine { font-size: 12px; color: var(--faint); margin-top: 28px; }
 .fine p { margin: 0; max-width: none; }
 .ca { white-space: nowrap; }

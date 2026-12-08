@@ -44,7 +44,7 @@ export default {
   },
 
   // Bench & support switches. Each section or line stays hidden until its value is set.
-  SUPPORT_URL: "", // the donation link: the Donations section shows once it is set
+  SUPPORT_URL: "https://buymeacoffee.com/infamy", // Buy Me a Coffee (Alex, Dec 7, 2026); the donation lines show once it is set
   CONTACT: "", // the manufacturers' contact (an email address)
 
   // Visit counts: the GoatCounter code (CODE.goatcounter.com). Empty: no counting script. Cookieless, nothing
