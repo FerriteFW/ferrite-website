@@ -23,6 +23,62 @@
 <meta property="og:title" content="{{ title or 'Ferrite' }}">
 <meta property="og:description" content="{{ description or summary or site.description }}">
 <meta property="og:type" content="{% if isBlog and page.url != '/blog/' %}article{% else %}website{% endif %}">
+{#- The one address search engines should use for this page, and the card shown when it's shared. A page or post can
+    set `image` (a main-site path, e.g. /img/blog/x.png) for its own card. #}
+{%- set canonical = (page.url | blogAbs) if isBlog else (site.absolute.www + page.url) %}
+{%- set shareImage = site.absolute.www + (image or site.shareImage) %}
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:site_name" content="Ferrite">
+<meta property="og:image" content="{{ shareImage }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- if isBlog and page.url != '/blog/' and page.date %}
+<meta property="article:published_time" content="{{ page.date | isoDate }}">
+{%- endif %}
+{%- set org = { "@type": "Organization", "name": "Ferrite", "url": site.absolute.www + "/",
+    "logo": site.absolute.www + "/apple-touch-icon.png", "sameAs": [site.SOURCE_URL, site.discord] } %}
+{%- if page.url == "/" or page.url == "/download/" %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ferrite",
+  "description": site.description,
+  "url": site.absolute.www + "/",
+  "downloadUrl": site.absolute.www + "/download/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Radtel RT-950 Pro and radios built on the same hardware",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": site.licence.url,
+  "publisher": org
+} | dump | safe }}</script>
+{%- endif %}
+{%- if page.url == "/" %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Ferrite",
+  "url": site.absolute.www + "/",
+  "publisher": org
+} | dump | safe }}</script>
+{%- endif %}
+{%- if isBlog and page.url != '/blog/' and page.date %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description or summary or site.description,
+  "datePublished": page.date | isoDate,
+  "url": canonical,
+  "image": shareImage,
+  "author": { "@type": "Person", "name": (author or "").split(",")[0] },
+  "publisher": org,
+  "mainEntityOfPage": canonical
+} | dump | safe }}</script>
+{%- endif %}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -72,6 +128,7 @@
       <li><a href="{{ site.SOURCE_URL }}">Source</a>: the code, free and public</li>
       <li><a href="{{ '/dev/' | wwwUrl }}">Developers</a>: building, the link protocol, file formats</li>
       <li><a href="{{ '/bench/' | wwwUrl }}">Bench &amp; support the project</a></li>
+      <li><a href="{{ '/stats/' | wwwUrl }}">Stats</a>: downloads and community, in numbers</li>
       <li><a href="{{ site.urls.blog }}/feed.xml">Blog feed</a></li>
       <li><a href="{{ site.radio }}" rel="sponsored">Radtel RT-950 Pro</a>: the radio</li>
     </ul>

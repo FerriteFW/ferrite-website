@@ -1,0 +1,78 @@
+# Rebuilds ferritefw.dev every night, so the stats page (/stats/, src/_data/stats.js) is at most a day old, and its
+# history (/stats/history.json, read back from the live site by the build) gains a day.
+#
+# It builds `live`, the commit last deployed by hand (each hand deploy ends with `git push origin HEAD:live`, README
+# "Deploy"), never main: what's merged but not deployed (a release's update feed in src/releases/, say) stays off the
+# site. Only dist/www/ goes to gh-pages, as a new commit, not a force push, so a hand deploy at the same moment makes
+# this one fail instead of being lost. The blog (FerriteFW/blog) isn't touched: nothing on it changes nightly.
+# Until `live` exists, the job does nothing.
+#
+# 10:00 UTC is 02:00 Pacific (03:00 in summer): outside the work hours for pushes (CLAUDE.md, "Work hours").
+name: Nightly site rebuild
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # push gh-pages
+  pages: write # ask Pages to build it
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is there a live branch?
+        id: live
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" live >/dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No live branch yet: push one with the next hand deploy (git push origin HEAD:live). Nothing to do."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.live.outputs.ok
+        with:
+          ref: live
+
+      - uses: actions/setup-node@v4
+        if: steps.live.outputs.ok
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: steps.live.outputs.ok
+
+      - name: Build (fetches the stats)
+        if: steps.live.outputs.ok
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy dist/www to gh-pages
+        if: steps.live.outputs.ok
+        run: |
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+          rsync -a --delete --exclude .git dist/www/ pages/
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Nightly rebuild: stats" -m "Built with the help of AI."
+          git push origin gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # A push made with GITHUB_TOKEN may not start a Pages build by itself.
+      - name: Ask Pages to build
+        if: steps.live.outputs.ok
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent || echo "Pages build request refused; the push may still start one"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

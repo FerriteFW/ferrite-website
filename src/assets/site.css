@@ -284,3 +284,29 @@ html:not(.js) .ch-poster { display: block; width: 240px; height: 320px; border-r
 .share-link { font-family: var(--mono); font-size: 12px; }
 .share-out .btn { margin: 0 8px 8px 0; }
 .muted { color: var(--dim); }
+
+/* The stats page (/stats/): number cards, then bar tables. */
+.stat-grid { list-style: none; padding: 0; margin: 8px 0 48px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.stat-grid li { display: flex; flex-direction: column; gap: 6px; }
+.stat-grid b { font-family: var(--display); font-size: 36px; font-weight: 600; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-grid span { color: var(--sub); font-size: 14px; }
+.bars { width: 100%; max-width: var(--measure); margin-bottom: 1.2em; }
+.bars th { white-space: nowrap; font-weight: 500; color: var(--sub); width: 1%; }
+.bars td:nth-child(2) { width: 100%; }
+.bars .bar { display: block; height: 10px; min-width: 2px; background: var(--blue); border-radius: 0 3px 3px 0; }
+.bars td.n { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-note { font-size: 13px; color: var(--dim); }
+.chart { display: block; width: 100%; max-width: var(--measure); height: auto; margin: 4px 0 6px; overflow: visible; }
+.chart .ch-grid { stroke: var(--line); stroke-width: 1; }
+.chart .ch-tick { fill: var(--dim); font-family: var(--mono); font-size: 11px; }
+.chart .ch-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.chart .ch-dot { fill: var(--blue); stroke: var(--bg); stroke-width: 2; }
+.chart .ch-end { fill: var(--text); font-family: var(--mono); font-size: 12px; }
+.chart .ch-bar { fill: var(--blue); }
+.chart .ch-hit { fill: transparent; }
+.chart .ch-hit:hover + .ch-bar, .chart path.ch-bar:hover { fill: var(--text); }
+.chart-table { max-width: var(--measure); margin: 0 0 1.4em; font-size: 13px; }
+.chart-table summary { cursor: pointer; color: var(--dim); }
+.chart-table table { margin-top: 8px; }
+.chart-table td.n, .chart-table th.n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.stats h2 { margin-top: 1.6em; }

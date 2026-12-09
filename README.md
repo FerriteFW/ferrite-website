@@ -41,6 +41,9 @@ One Markdown file per post in `src/blog/posts/`. See [POSTING.md](POSTING.md). I
 ## Deploy (by hand, since 0.9.0)
 
 - `npm run build`, then `dist/www/` is force-pushed to this repo's `gh-pages` branch (Pages: ferritefw.dev) and `dist/blog/` to FerriteFW/blog's `main` (blog.ferritefw.dev). Each folder has its `CNAME` and `.nojekyll`.
+- Then `git push origin HEAD:live`: the commit just deployed, which the nightly rebuild builds.
 - console.ferritefw.dev is the web Console, from the console repo's `gh-pages` branch.
+- Nightly: `.github/workflows/nightly.yml` rebuilds `live` (what was last deployed, never main) at 02:00 Pacific and pushes `dist/www/` to `gh-pages` (the blog isn't touched), so the stats page stays fresh. Nothing merged goes live until a hand deploy moves `live`.
+- Stats (`/stats/`, `src/_data/stats.js`): fetched at build time from GitHub and Discord. A build adds a day to `/stats/history.json`, read back from the live site, so a production build needs the live site reachable. Locally, `GITHUB_TOKEN=$(gh auth token) npm run build` (GitHub wants a token for the star dates).
 - `src/releases/`: Console's update feed, `latest.json` and the `.ffw` it names (`console/tools/release-files.mjs`); replace both at each release.
 - DNS is at Cloudflare.

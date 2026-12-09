@@ -1,0 +1,14 @@
+---
+permalink: /blog/sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+{#- blog.ferritefw.dev's pages (scripts/split.mjs puts /blog/ at its root): the index and each post. #}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/blog/" | blogAbs }}</loc>{% if collections.posts.length %}<lastmod>{{ collections.posts[0].date | isoDate }}</lastmod>{% endif %}</url>
+{%- for p in collections.posts %}
+{%- if not p.data.draft %}
+  <url><loc>{{ p.url | blogAbs }}</loc><lastmod>{{ p.date | isoDate }}</lastmod></url>
+{%- endif %}
+{%- endfor %}
+</urlset>

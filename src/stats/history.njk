@@ -1,0 +1,6 @@
+---
+permalink: /stats/history.json
+eleventyExcludeFromCollections: true
+---
+{#- One row a day: the next build reads this back from the live site and adds its own (src/_data/stats.js). #}
+{{ (stats.history if stats else []) | dump(1) | safe }}

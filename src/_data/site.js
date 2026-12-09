@@ -26,6 +26,9 @@ export default {
     blog: production ? "https://blog.ferritefw.dev" : "http://localhost:8080/blog",
   },
 
+  // The card shown when a page is shared (og:image), 1200 x 630; a page or post's `image` replaces it.
+  shareImage: "/img/share.png",
+
   discord: "https://discord.gg/fYygBVD2Kx",
   // Ferrite Console's desktop downloads: the latest GitHub release.
   consoleReleases: "https://github.com/FerriteFW/console/releases/latest",

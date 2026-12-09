@@ -1,0 +1,107 @@
+---
+layout: layouts/base.njk
+title: "Stats"
+description: "Ferrite in numbers: downloads by release and platform, GitHub stars and closed issues over time, and the Discord community. Updated nightly."
+---
+{%- macro table(points, head) -%}
+<details class="chart-table"><summary>As a table</summary>
+  <table><tr><th scope="col">Date</th><th scope="col" class="n">{{ head }}</th></tr>
+  {%- for p in points | reverse %}
+    <tr><td>{{ p.x | dayDate }}</td><td class="n">{{ p.y | num }}</td></tr>
+  {%- endfor %}
+  </table>
+</details>
+{%- endmacro -%}
+<div class="wrap column">
+  <header class="page-head">
+    <h1>Ferrite in numbers</h1>
+    <p class="lead">How many people download Ferrite, how the source is doing, and how big the community is.</p>
+    {%- if stats %}
+    <p class="stat-note">Updated {{ stats.fetched | stamp }}. The numbers are fetched again every night.</p>
+    {%- endif %}
+  </header>
+
+{%- if stats %}
+  {%- set dl = [] %}{% for r in stats.history %}{% set dl = (dl.push({ x: r.date, y: r.downloads }), dl) %}{% endfor %}
+  {%- set dc = [] %}{% for r in stats.history %}{% if r.discord %}{% set dc = (dc.push({ x: r.date, y: r.discord }), dc) %}{% endif %}{% endfor %}
+  {%- set rel = [] %}{% for r in stats.perRelease %}{% set rel = (rel.push({ label: r.date | dayDate, y: r.downloads }), rel) %}{% endfor %}
+  <ul class="stat-grid">
+    <li class="card"><b>{{ stats.downloads | num }}</b><span>downloads of Ferrite</span></li>
+    <li class="card"><b>{{ stats.discord | num }}</b><span>people on the <a href="{{ site.discord }}">Discord</a></span></li>
+    <li class="card"><b>{{ stats.stars | num }}</b><span><a href="{{ site.SOURCE_URL }}">GitHub</a> stars</span></li>
+    <li class="card"><b>{{ stats.releases | num }}</b><span>releases since {{ stats.firstRelease | dayDate }}</span></li>
+    <li class="card"><b>{{ stats.issuesClosed | num }}</b><span><a href="{{ site.SOURCE_URL }}/issues">issues</a> closed</span></li>
+    <li class="card"><b>{{ stats.forks | num }}</b><span>forks of the source</span></li>
+  </ul>
+
+  <section class="prose stats">
+    <h2>Downloads by release</h2>
+    <p>Ferrite Console's downloads for each release: every copy carries that release's firmware.</p>
+    {% columnChart rel, "Ferrite Console downloads by release date" %}
+    <details class="chart-table"><summary>As a table</summary>
+      <table><tr><th scope="col">Released</th><th scope="col" class="n">Downloads</th></tr>
+      {%- for r in stats.perRelease | reverse %}
+        <tr><td>{{ r.date | dayDate }}</td><td class="n">{{ r.downloads | num }}</td></tr>
+      {%- endfor %}
+      {%- if stats.early.releases %}
+        <tr><td>The first {{ stats.early.releases }} releases</td><td class="n">{{ stats.early.downloads | num }}</td></tr>
+      {%- endif %}
+      </table>
+    </details>
+    <p class="stat-note">A release keeps counting until the next one replaces it, so the newest has had the least time.
+      {%- if stats.early.releases %} The first {{ stats.early.releases }} releases ({{ stats.early.downloads | num }} downloads together) are left out of the chart.{% endif %}</p>
+
+    <h2>Downloads by platform</h2>
+    {%- set top = 1 %}{% for p, n in stats.byPlatform %}{% if n > top %}{% set top = n %}{% endif %}{% endfor %}
+    <table class="bars">
+      {%- for p, n in stats.byPlatform %}
+      <tr><th scope="row">{{ p }}</th><td><span class="bar" style="width:{{ (n / top * 100) | round(1) }}%"></span></td><td class="n">{{ n | num }}</td></tr>
+      {%- endfor %}
+      <tr><th scope="row">Firmware file</th><td><span class="bar" style="width:{{ (stats.ffwDownloads / top * 100) | round(1) }}%"></span></td><td class="n">{{ stats.ffwDownloads | num }}</td></tr>
+    </table>
+    <p class="stat-note">Firmware file: the <code>.ffw</code> downloaded on its own from the
+      <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console.</p>
+
+    <h2>Downloads over time</h2>
+    {%- if dl.length > 1 %}
+    {% lineChart dl, "Downloads of Ferrite, running total" %}
+    {{ table(dl, "Downloads") }}
+    {%- else %}
+    <p class="stat-note">Counted nightly from {{ stats.history[0].date | dayDate }}: the chart appears after the second
+      night. GitHub keeps no download history, so it can't go back further.</p>
+    {%- endif %}
+
+    <h2>GitHub stars</h2>
+    {% lineChart stats.starsOverTime, "GitHub stars, running total" %}
+    {{ table(stats.starsOverTime, "Stars") }}
+
+    <h2>Issues closed</h2>
+    <p>Bugs fixed and ideas built or answered, from <a href="{{ site.SOURCE_URL }}/issues">the issues</a>.</p>
+    {% lineChart stats.closedOverTime, "Issues closed, running total" %}
+    {{ table(stats.closedOverTime, "Closed") }}
+
+    <h2>Discord members</h2>
+    {%- if dc.length > 1 %}
+    {% lineChart dc, "Discord members" %}
+    {{ table(dc, "Members") }}
+    {%- else %}
+    <p class="stat-note">{{ stats.discord | num }} today. Counted nightly from {{ stats.history[0].date | dayDate }}: the
+      chart appears after the second night.</p>
+    {%- endif %}
+
+    <h2>What's counted</h2>
+    <ul>
+      <li><b>Downloads</b> are Ferrite Console's installers and update packages from
+        <a href="{{ site.consoleReleases }}">its releases</a>, plus the firmware file from the firmware's. Console's
+        update checks aren't counted.</li>
+      <li><b>Not counted:</b> the web Console at <a href="{{ site.urls.console }}">console.ferritefw.dev</a>, and a
+        firmware update Console fetches from this site when it's newer than the one Console carries. This site keeps
+        no download count.</li>
+      <li>A download isn't a radio: one person may download on two computers, or never install.</li>
+      <li><b>The Discord</b> count is Discord's own member count for the server.</li>
+    </ul>
+  </section>
+{%- else %}
+  <p class="lead">The numbers couldn't be fetched for this build.</p>
+{%- endif %}
+</div>

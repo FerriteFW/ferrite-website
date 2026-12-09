@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+{#- ferritefw.dev's pages: every page Eleventy writes outside /blog/ (the blog has its own, src/blog/sitemap.njk),
+    plus the user guide (copied in as HTML, not an Eleventy page). Not the 404, Pocket's share opener or drafts. #}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}
+{%- if p.url and not p.url.startsWith("/blog") and p.url != "/404.html" and p.url != "/s.html" and not p.data.draft %}
+  <url><loc>{{ site.absolute.www }}{{ p.url }}</loc><lastmod>{{ p.date | isoDate }}</lastmod></url>
+{%- endif %}
+{%- endfor %}
+  <url><loc>{{ site.absolute.www }}/manual/</loc></url>
+  <url><loc>{{ site.absolute.www }}/manual/quick-reference.html</loc></url>
+  <url><loc>{{ site.absolute.www }}/manual/shortcut-card.html</loc></url>
+</urlset>
