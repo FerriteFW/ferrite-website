@@ -43,13 +43,9 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
       {%- for r in stats.perRelease | reverse %}
         <tr><td>{{ r.date | dayDate }}</td><td class="n">{{ r.downloads | num }}</td></tr>
       {%- endfor %}
-      {%- if stats.early.releases %}
-        <tr><td>The first {{ stats.early.releases }} releases</td><td class="n">{{ stats.early.downloads | num }}</td></tr>
-      {%- endif %}
       </table>
     </details>
-    <p class="stat-note">A release keeps counting until the next one replaces it, so the newest has had the least time.
-      {%- if stats.early.releases %} The first {{ stats.early.releases }} releases ({{ stats.early.downloads | num }} downloads together) are left out of the chart.{% endif %}</p>
+    <p class="stat-note">A release keeps counting until the next one replaces it, so the newest has had the least time.</p>
 
     <h2>Downloads by platform</h2>
     {%- set top = 1 %}{% for p, n in stats.byPlatform %}{% if n > top %}{% set top = n %}{% endif %}{% endfor %}

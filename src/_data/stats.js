@@ -48,6 +48,12 @@ async function all(url, accept) {
   return out;
 }
 
+// Releases before 0.9 were never public (testers only): not counted anywhere on the page.
+function isPublic(tag) {
+  const m = /^v?(\d+)\.(\d+)/.exec(tag || "");
+  return !!m && (Number(m[1]) > 0 || Number(m[2]) >= 9);
+}
+
 // What a Console release asset is: an installer or update package (counted, by platform), or not counted.
 function platform(name) {
   if (/\.exe$/i.test(name)) return "Windows";
@@ -81,7 +87,7 @@ async function fetchStats() {
   const byPlatform = { Windows: 0, macOS: 0, Linux: 0 };
   const perRelease = [];
   for (const rel of releases) {
-    if (rel.draft || rel.prerelease) continue;
+    if (rel.draft || rel.prerelease || !isPublic(rel.tag_name)) continue;
     let n = 0;
     for (const a of rel.assets) {
       const p = platform(a.name);
@@ -93,12 +99,9 @@ async function fetchStats() {
     perRelease.push({ at: rel.published_at, date: rel.published_at.slice(0, 10), downloads: n });
   }
   perRelease.sort((a, b) => a.at.localeCompare(b.at));
-  // The first releases, before the first with 100 downloads (a handful each), are one row on the page.
-  const launch = Math.max(perRelease.findIndex((r) => r.downloads >= 100), 0);
-  const early = perRelease.slice(0, launch);
 
   const fw = await get("https://api.github.com/repos/FerriteFW/ferrite/releases?per_page=100");
-  const ffw = fw.flatMap((r) => r.assets).filter((a) => /\.ffw$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+  const ffw = fw.filter((r) => !r.draft && !r.prerelease && isPublic(r.tag_name)).flatMap((r) => r.assets).filter((a) => /\.ffw$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0);
 
   const repo = await get("https://api.github.com/repos/FerriteFW/ferrite");
   const stars = await all("https://api.github.com/repos/FerriteFW/ferrite/stargazers?per_page=100",
@@ -114,8 +117,7 @@ async function fetchStats() {
     consoleDownloads,
     ffwDownloads: ffw,
     byPlatform,
-    perRelease: perRelease.slice(launch),
-    early: { releases: early.length, downloads: early.reduce((a, r) => a + r.downloads, 0) },
+    perRelease,
     releases: perRelease.length,
     firstRelease: perRelease[0]?.date,
     stars: repo.stargazers_count,
