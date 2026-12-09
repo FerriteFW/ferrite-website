@@ -1,5 +1,6 @@
 // The stats page's charts: inline SVG made at build time (no client JavaScript; the site's rule), one series each,
-// in the site's blue on its dark panel. Hover: each point or bar has a hit area with a <title>, the browser's own
+// in the site's blue on its dark panel. Colours are also set on the elements, so a chart still shows under an
+// older cached stylesheet. Hover: each point or bar has a hit area with a <title>, the browser's own
 // tooltip. Each chart sits above a table of the same numbers (the page's), so nothing is colour or hover alone.
 //
 //   line(points, { label })     points: [{ x: Date | "YYYY-MM-DD", y: number }], in time order; a step line for counts
@@ -29,11 +30,11 @@ function frame(yTicks, label, body, xLabels) {
   const top = yTicks[yTicks.length - 1];
   const y = (v) => PAD.t + (H - PAD.t - PAD.b) * (1 - v / top);
   const grid = yTicks
-    .map((v) => `<line class="ch-grid" x1="${PAD.l}" x2="${W - PAD.r}" y1="${y(v)}" y2="${y(v)}"/>` +
-      `<text class="ch-tick" x="${PAD.l - 8}" y="${y(v) + 4}" text-anchor="end">${num.format(v)}</text>`)
+    .map((v) => `<line class="ch-grid" stroke="#1a1f26" x1="${PAD.l}" x2="${W - PAD.r}" y1="${y(v)}" y2="${y(v)}"/>` +
+      `<text class="ch-tick" fill="#6b7480" font-size="11" x="${PAD.l - 8}" y="${y(v) + 4}" text-anchor="end">${num.format(v)}</text>`)
     .join("");
   const xs = xLabels
-    .map(([x, t, anchor]) => `<text class="ch-tick" x="${x}" y="${H - 8}" text-anchor="${anchor}">${esc(t)}</text>`)
+    .map(([x, t, anchor]) => `<text class="ch-tick" fill="#6b7480" font-size="11" x="${x}" y="${H - 8}" text-anchor="${anchor}">${esc(t)}</text>`)
     .join("");
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${grid}${body}${xs}</svg>`;
 }
@@ -52,12 +53,12 @@ export function line(points, { label }) {
   for (let i = 1; i < pts.length; i++) d += `H${X(pts[i].t)}V${Y(pts[i].y)}`;
   const last = pts[pts.length - 1];
   const hits = pts
-    .map((p) => `<circle class="ch-hit" cx="${X(p.t)}" cy="${Y(p.y)}" r="9"><title>${day.format(new Date(p.t))}: ${num.format(p.y)}</title></circle>`)
+    .map((p) => `<circle class="ch-hit" fill="transparent" cx="${X(p.t)}" cy="${Y(p.y)}" r="9"><title>${day.format(new Date(p.t))}: ${num.format(p.y)}</title></circle>`)
     .join("");
   const body =
-    `<path class="ch-line" d="${d}"/>` +
-    `<circle class="ch-dot" cx="${X(last.t)}" cy="${Y(last.y)}" r="4"/>` +
-    `<text class="ch-end" x="${X(last.t) + 8}" y="${Y(last.y) + 4}">${num.format(last.y)}</text>` +
+    `<path class="ch-line" fill="none" stroke="#4da3ff" stroke-width="2" d="${d}"/>` +
+    `<circle class="ch-dot" fill="#4da3ff" cx="${X(last.t)}" cy="${Y(last.y)}" r="4"/>` +
+    `<text class="ch-end" fill="#e6e8eb" font-size="12" x="${X(last.t) + 8}" y="${Y(last.y) + 4}">${num.format(last.y)}</text>` +
     hits;
   const xLabels = [
     [X(t0), day.format(new Date(t0)), "start"],
@@ -81,8 +82,8 @@ export function columns(bars, { label }) {
       const r = Math.min(4, bw / 2, h);
       // rounded at the data end, square on the baseline
       const path = `M${x},${base}V${base - h + r}Q${x},${base - h} ${x + r},${base - h}H${x + bw - r}Q${x + bw},${base - h} ${x + bw},${base - h + r}V${base}Z`;
-      return `<path class="ch-bar" d="${path}"/>` +
-        `<rect class="ch-hit" x="${PAD.l + slot * i}" y="${PAD.t}" width="${slot}" height="${base - PAD.t}"><title>${esc(b.label)}: ${num.format(b.y)}</title></rect>`;
+      return `<path class="ch-bar" fill="#4da3ff" d="${path}"/>` +
+        `<rect class="ch-hit" fill="transparent" x="${PAD.l + slot * i}" y="${PAD.t}" width="${slot}" height="${base - PAD.t}"><title>${esc(b.label)}: ${num.format(b.y)}</title></rect>`;
     })
     .join("");
   const xLabels = [

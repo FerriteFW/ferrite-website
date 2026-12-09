@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.js";
 import { columns, line } from "./scripts/charts.mjs";
@@ -26,6 +28,10 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("src/dev/flash-map.html");
   eleventyConfig.ignores.add("src/manual/**");
   eleventyConfig.addWatchTarget("src/assets/");
+  // The stylesheet's address carries its content's hash (`/assets/site.css?v=...`): a deploy is never hidden behind a
+  // browser's cached copy (GitHub Pages lets them keep it 10 minutes).
+  eleventyConfig.addGlobalData("cssVersion", () =>
+    createHash("sha256").update(readFileSync("src/assets/site.css")).digest("hex").slice(0, 10));
 
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/blog/posts/*.md").sort((a, b) => b.date - a.date),

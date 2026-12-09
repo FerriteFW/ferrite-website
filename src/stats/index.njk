@@ -26,12 +26,12 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
   {%- set dc = [] %}{% for r in stats.history %}{% if r.discord %}{% set dc = (dc.push({ x: r.date, y: r.discord }), dc) %}{% endif %}{% endfor %}
   {%- set rel = [] %}{% for r in stats.perRelease %}{% set rel = (rel.push({ label: r.date | dayDate, y: r.downloads }), rel) %}{% endfor %}
   <ul class="stat-grid">
-    <li class="card"><b>{{ stats.downloads | num }}</b><span>downloads of Ferrite</span></li>
-    <li class="card"><b>{{ stats.discord | num }}</b><span>people on the <a href="{{ site.discord }}">Discord</a></span></li>
-    <li class="card"><b>{{ stats.stars | num }}</b><span><a href="{{ site.SOURCE_URL }}">GitHub</a> stars</span></li>
-    <li class="card"><b>{{ stats.releases | num }}</b><span>releases since {{ stats.firstRelease | dayDate }}</span></li>
-    <li class="card"><b>{{ stats.issuesClosed | num }}</b><span><a href="{{ site.SOURCE_URL }}/issues">issues</a> closed</span></li>
-    <li class="card"><b>{{ stats.forks | num }}</b><span>forks of the source</span></li>
+    <li class="card"><b>{{ stats.downloads | num }}</b> <span>downloads of Ferrite</span></li>
+    <li class="card"><b>{{ stats.discord | num }}</b> <span>people on the <a href="{{ site.discord }}">Discord</a></span></li>
+    <li class="card"><b>{{ stats.stars | num }}</b> <span><a href="{{ site.SOURCE_URL }}">GitHub</a> stars</span></li>
+    <li class="card"><b>{{ stats.releases | num }}</b> <span>releases since {{ stats.firstRelease | dayDate }}</span></li>
+    <li class="card"><b>{{ stats.issuesClosed | num }}</b> <span><a href="{{ site.SOURCE_URL }}/issues">issues</a> closed</span></li>
+    <li class="card"><b>{{ stats.forks | num }}</b> <span>forks of the source</span></li>
   </ul>
 
   <section class="prose stats">
