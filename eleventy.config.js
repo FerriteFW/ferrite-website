@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.js";
-import { columns, line } from "./scripts/charts.mjs";
+import { columns, line, spark } from "./scripts/charts.mjs";
 
 export default function (eleventyConfig) {
   // Drafts (`draft: true`) are in the local preview, never in a production build.
@@ -54,6 +54,7 @@ export default function (eleventyConfig) {
   // Inline SVG charts (scripts/charts.mjs): {% lineChart points, "label" %}, {% columnChart bars, "label" %}.
   eleventyConfig.addShortcode("lineChart", (points, label) => line(points || [], { label }));
   eleventyConfig.addShortcode("columnChart", (bars, label) => columns(bars || [], { label }));
+  eleventyConfig.addShortcode("sparkLine", (points, label) => spark(points || [], { label }));
 
   // The Atom feed is src/blog/feed.njk; the plugin gives it its date and absolute-URL filters.
   eleventyConfig.addPlugin(pluginRss);

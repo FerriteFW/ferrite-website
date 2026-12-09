@@ -17,7 +17,7 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
     <h1>Ferrite in numbers</h1>
     <p class="lead">How many people download Ferrite, how the source is doing, and how big the community is.</p>
     {%- if stats %}
-    <p class="stat-note">Updated {{ stats.fetched | stamp }}. The numbers are fetched again every night.</p>
+    <p class="stat-note">Updated {{ stats.fetched | stamp }}.</p>
     {%- endif %}
   </header>
 
@@ -26,11 +26,11 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
   {%- set dc = [] %}{% for r in stats.history %}{% if r.discord %}{% set dc = (dc.push({ x: r.date, y: r.discord }), dc) %}{% endif %}{% endfor %}
   {%- set rel = [] %}{% for r in stats.perRelease %}{% set rel = (rel.push({ label: r.date | dayDate, y: r.downloads }), rel) %}{% endfor %}
   <ul class="stat-grid">
-    <li class="card"><b>{{ stats.downloads | num }}</b> <span>downloads of Ferrite</span></li>
-    <li class="card"><b>{{ stats.discord | num }}</b> <span>people on the <a href="{{ site.discord }}">Discord</a></span></li>
-    <li class="card"><b>{{ stats.stars | num }}</b> <span><a href="{{ site.SOURCE_URL }}">GitHub</a> stars</span></li>
+    <li class="card"><b>{{ stats.downloads | num }}</b> <span>downloads of Ferrite</span>{% sparkLine dl, "Downloads over time" %}</li>
+    <li class="card"><b>{{ stats.discord | num }}</b> <span>people on the <a href="{{ site.discord }}">Discord</a></span>{% sparkLine dc, "Discord members over time" %}</li>
+    <li class="card"><b>{{ stats.stars | num }}</b> <span><a href="{{ site.SOURCE_URL }}">GitHub</a> stars</span>{% sparkLine stats.starsOverTime, "GitHub stars over time" %}</li>
     <li class="card"><b>{{ stats.releases | num }}</b> <span>releases since {{ stats.firstRelease | dayDate }}</span></li>
-    <li class="card"><b>{{ stats.issuesClosed | num }}</b> <span><a href="{{ site.SOURCE_URL }}/issues">issues</a> closed</span></li>
+    <li class="card"><b>{{ stats.issuesClosed | num }}</b> <span><a href="{{ site.SOURCE_URL }}/issues">issues</a> closed</span>{% sparkLine stats.closedOverTime, "Issues closed over time" %}</li>
     <li class="card"><b>{{ stats.forks | num }}</b> <span>forks of the source</span></li>
   </ul>
 
@@ -62,13 +62,10 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
     <p class="stat-note">Firmware file: the <code>.ffw</code> downloaded on its own from the
       <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console.</p>
 
-    <h2>Downloads over time</h2>
     {%- if dl.length > 1 %}
+    <h2>Downloads over time</h2>
     {% lineChart dl, "Downloads of Ferrite, running total" %}
     {{ table(dl, "Downloads") }}
-    {%- else %}
-    <p class="stat-note">Counted nightly from {{ stats.history[0].date | dayDate }}: the chart appears after the second
-      night. GitHub keeps no download history, so it can't go back further.</p>
     {%- endif %}
 
     <h2>GitHub stars</h2>
@@ -80,13 +77,10 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
     {% lineChart stats.closedOverTime, "Issues closed, running total" %}
     {{ table(stats.closedOverTime, "Closed") }}
 
-    <h2>Discord members</h2>
     {%- if dc.length > 1 %}
+    <h2>Discord members</h2>
     {% lineChart dc, "Discord members" %}
     {{ table(dc, "Members") }}
-    {%- else %}
-    <p class="stat-note">{{ stats.discord | num }} today. Counted nightly from {{ stats.history[0].date | dayDate }}: the
-      chart appears after the second night.</p>
     {%- endif %}
 
     <h2>What's counted</h2>

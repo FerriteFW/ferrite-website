@@ -92,3 +92,19 @@ export function columns(bars, { label }) {
   ];
   return frame(yTicks, label, body, xLabels);
 }
+
+// A trend line for a stat card: no axes, the line only (the card's number is the latest value).
+export function spark(points, { label }) {
+  if (!points || points.length < 2) return "";
+  const w = 200, h = 40, pad = 3;
+  const ts = points.map((p) => new Date(p.x).getTime());
+  const ys = points.map((p) => p.y);
+  const t0 = ts[0], t1 = ts[ts.length - 1] || t0 + 1;
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  const X = (t) => pad + (w - 2 * pad) * ((t - t0) / (t1 - t0 || 1));
+  const Y = (v) => pad + (h - 2 * pad) * (1 - (v - lo) / (hi - lo || 1));
+  let d = `M${X(ts[0])},${Y(ys[0])}`;
+  for (let i = 1; i < ts.length; i++) d += `H${X(ts[i])}V${Y(ys[i])}`;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">` +
+    `<path d="${d}" fill="none" stroke="#4da3ff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
