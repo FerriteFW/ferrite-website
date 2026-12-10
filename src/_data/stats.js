@@ -10,7 +10,8 @@
 //
 // History: GitHub has no download or member history, so each build adds a day to /stats/history.json, read back from
 // the live site first (the history lives only there). Stars and closed issues have their own dates, so their charts
-// go back to the start.
+// go back to the start; each build also writes them to /stats/series.json, which a build that GitHub refuses the
+// full lists (the nightly job's token) continues from.
 //
 // A failed fetch uses the last good numbers (.cache/stats.json); a production build with neither fails, so the page
 // never goes out empty. A production build that can't read the live history fails rather than start it again.
@@ -20,7 +21,6 @@ import site from "./site.js";
 
 const CACHE = ".cache/stats.json";
 const INVITE = site.discord.split("/").pop();
-const HISTORY = `${site.absolute.www}/stats/history.json`;
 
 async function request(url, accept = "application/json") {
   const headers = { "User-Agent": "ferritefw.dev-build", Accept: accept };
@@ -70,19 +70,35 @@ function cumulative(dates) {
   return [...byDay].map(([x, k]) => ({ x, y: (n += k) }));
 }
 
-async function readHistory() {
+// A file this build wrote last time, read back from the live site: `fallback` when it isn't there yet (404). Any
+// other failure stops a production build rather than start the file again.
+async function readLive(name, fallback) {
+  const url = `${site.absolute.www}/stats/${name}`;
   try {
-    const r = await fetch(HISTORY, { signal: AbortSignal.timeout(20000), cache: "no-store" });
-    if (r.status === 404) return [];
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000), cache: "no-store" });
+    if (r.status === 404) return fallback;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
   } catch (e) {
-    if (site.production) throw new Error(`${HISTORY}: ${e.message} (not starting the history again)`);
-    return [];
+    if (site.production) throw new Error(`${url}: ${e.message} (not starting it again)`);
+    return fallback;
   }
 }
 
-async function fetchStats() {
+// A dated series from GitHub's full list; if GitHub refuses the list (the nightly job's own token can't read
+// another repo's star dates), last night's series from the live site with today's count added.
+async function series(fetchAll, saved, today, count) {
+  try {
+    return cumulative(await fetchAll());
+  } catch (e) {
+    if (!saved || !saved.length) throw e;
+    console.warn(`[stats] ${e.message}; continuing last night's series`);
+    return [...saved.filter((p) => p.x !== today), { x: today, y: count }];
+  }
+}
+
+async function fetchStats(saved) {
+  const today = new Date().toISOString().slice(0, 10);
   const releases = await get("https://api.github.com/repos/FerriteFW/console/releases?per_page=100");
   const byPlatform = { Windows: 0, macOS: 0, Linux: 0 };
   const perRelease = [];
@@ -104,10 +120,16 @@ async function fetchStats() {
   const ffw = fw.filter((r) => !r.draft && !r.prerelease && isPublic(r.tag_name)).flatMap((r) => r.assets).filter((a) => /\.ffw$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0);
 
   const repo = await get("https://api.github.com/repos/FerriteFW/ferrite");
-  const stars = await all("https://api.github.com/repos/FerriteFW/ferrite/stargazers?per_page=100",
-    "application/vnd.github.star+json");
-  const closed = (await all("https://api.github.com/repos/FerriteFW/ferrite/issues?state=closed&per_page=100"))
-    .filter((i) => !i.pull_request && i.closed_at);
+  const closedCount = (await get("https://api.github.com/search/issues?q=repo:FerriteFW/ferrite+is:issue+is:closed&per_page=1"))
+    .total_count;
+  const starsOverTime = await series(
+    async () => (await all("https://api.github.com/repos/FerriteFW/ferrite/stargazers?per_page=100",
+      "application/vnd.github.star+json")).map((g) => g.starred_at).filter(Boolean),
+    saved?.stars, today, repo.stargazers_count);
+  const closedOverTime = await series(
+    async () => (await all("https://api.github.com/repos/FerriteFW/ferrite/issues?state=closed&per_page=100"))
+      .filter((i) => !i.pull_request && i.closed_at).map((i) => i.closed_at),
+    saved?.closed, today, closedCount);
   const invite = await get(`https://discord.com/api/v9/invites/${INVITE}?with_counts=true`);
 
   const consoleDownloads = Object.values(byPlatform).reduce((a, b) => a + b, 0);
@@ -121,10 +143,10 @@ async function fetchStats() {
     releases: perRelease.length,
     firstRelease: perRelease[0]?.date,
     stars: repo.stargazers_count,
-    starsOverTime: cumulative(stars.map((g) => g.starred_at).filter(Boolean)),
+    starsOverTime,
     forks: repo.forks_count,
-    issuesClosed: closed.length,
-    closedOverTime: cumulative(closed.map((i) => i.closed_at)),
+    issuesClosed: closedOverTime.length ? closedOverTime[closedOverTime.length - 1].y : closedCount,
+    closedOverTime,
     discord: invite.approximate_member_count,
   };
   return s;
@@ -139,10 +161,11 @@ function withDay(history, s) {
 
 export default async function () {
   // Read first, and always from the live site: a cached copy could be older and drop nights from it.
-  const history = await readHistory();
+  const history = await readLive("history.json", []);
+  const saved = await readLive("series.json", null);
   let s;
   try {
-    s = await fetchStats();
+    s = await fetchStats(saved);
     mkdirSync(".cache", { recursive: true });
     writeFileSync(CACHE, JSON.stringify(s, null, 1));
   } catch (e) {

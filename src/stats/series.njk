@@ -1,0 +1,6 @@
+---
+permalink: /stats/series.json
+eleventyExcludeFromCollections: true
+---
+{#- The star and closed-issue series: a build GitHub refuses the full lists continues from these (src/_data/stats.js). #}
+{{ ({ stars: stats.starsOverTime, closed: stats.closedOverTime } if stats else {}) | dump | safe }}

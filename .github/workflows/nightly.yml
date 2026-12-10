@@ -36,12 +36,12 @@ jobs:
             echo "No live branch yet: push one with the next hand deploy (git push origin HEAD:live). Nothing to do."
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.live.outputs.ok
         with:
           ref: live
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.live.outputs.ok
         with:
           node-version: 22
