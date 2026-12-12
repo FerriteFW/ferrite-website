@@ -37,6 +37,9 @@ const BENCH = [
 const WISH = [
   { item: "Signal generator", low: null, high: null, why: "A clean, known signal: receiver sensitivity and squelch levels." },
   { item: "Step attenuators", low: null, high: null, why: "Weak-signal tests at known levels." },
+  { item: "30 dB attenuator, 100 W", low: 220, high: 220, why: "The radio's full transmit power into the SDR or a spectrum analyser at a safe level: real-power transmit tests, not only Dry TX." },
+  { item: "N to N cable, 2 ft (2)", low: 20, high: 20, why: "Short runs between the radio, the attenuator and the dummy load." },
+  { item: "N to N cable, 4 ft (2)", low: 27, high: 27, why: "Longer runs to the SDR or a spectrum analyser, kept away from the radios." },
   { item: "Rigol RSA804 spectrum analyser", low: 2500, high: 2500, why: "Harmonics and spurious emissions on transmit." },
   { item: "HackRF Pro", low: 400, high: 400, why: "An SDR that transmits from 100 kHz to 6 GHz: test signals on HF (SSB past 18 MHz) and 2 m, below the bladeRF's 300 MHz." },
   { item: "Radioddity Trivox", low: 120, high: 120, why: "A radio that runs the same firmware: making sure Ferrite installs and runs on it, as on the BJ-9000." },
