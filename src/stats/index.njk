@@ -24,7 +24,7 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
 {%- if stats %}
   {%- set dl = [] %}{% for r in stats.history %}{% set dl = (dl.push({ x: r.date, y: r.downloads }), dl) %}{% endfor %}
   {%- set dc = [] %}{% for r in stats.history %}{% if r.discord %}{% set dc = (dc.push({ x: r.date, y: r.discord }), dc) %}{% endif %}{% endfor %}
-  {%- set rel = [] %}{% for r in stats.perRelease %}{% set rel = (rel.push({ label: r.date | dayDate, y: r.downloads }), rel) %}{% endfor %}
+  {%- set rel = [] %}{% for r in stats.perRelease %}{% set rel = (rel.push({ label: (r.version or (r.date | dayDate)), y: r.downloads }), rel) %}{% endfor %}
   <ul class="stat-grid">
     <li class="card"><b>{{ stats.downloads | num }}</b> <span>downloads of Ferrite</span>{% sparkLine dl, "Downloads over time" %}</li>
     <li class="card"><b>{{ stats.discord | num }}</b> <span>people on the <a href="{{ site.discord }}">Discord</a></span>{% sparkLine dc, "Discord members over time" %}</li>
@@ -37,11 +37,11 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
   <section class="prose stats">
     <h2>Downloads by release</h2>
     <p>Ferrite Console's downloads for each release: every copy carries that release's firmware.</p>
-    {% columnChart rel, "Ferrite Console downloads by release date" %}
+    {% columnChart rel, "Ferrite Console downloads by release" %}
     <details class="chart-table"><summary>As a table</summary>
-      <table><tr><th scope="col">Released</th><th scope="col" class="n">Downloads</th></tr>
+      <table><tr><th scope="col">Release</th><th scope="col">Released</th><th scope="col" class="n">Downloads</th></tr>
       {%- for r in stats.perRelease | reverse %}
-        <tr><td>{{ r.date | dayDate }}</td><td class="n">{{ r.downloads | num }}</td></tr>
+        <tr><td>{{ r.version }}</td><td>{{ r.date | dayDate }}</td><td class="n">{{ r.downloads | num }}</td></tr>
       {%- endfor %}
       </table>
     </details>
@@ -53,10 +53,15 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
       {%- for p, n in stats.byPlatform %}
       <tr><th scope="row">{{ p }}</th><td><span class="bar" style="width:{{ (n / top * 100) | round(1) }}%"></span></td><td class="n">{{ n | num }}</td></tr>
       {%- endfor %}
-      <tr><th scope="row">Firmware file</th><td><span class="bar" style="width:{{ (stats.ffwDownloads / top * 100) | round(1) }}%"></span></td><td class="n">{{ stats.ffwDownloads | num }}</td></tr>
+      {%- set ffwStd = stats.ffwDownloads - (stats.ffwXlDownloads or 0) %}
+      <tr><th scope="row">Firmware file</th><td><span class="bar" style="width:{{ (ffwStd / top * 100) | round(1) }}%"></span></td><td class="n">{{ ffwStd | num }}</td></tr>
+      {%- if stats.ffwXlDownloads %}
+      <tr><th scope="row">Firmware file, XL</th><td><span class="bar" style="width:{{ (stats.ffwXlDownloads / top * 100) | round(1) }}%"></span></td><td class="n">{{ stats.ffwXlDownloads | num }}</td></tr>
+      {%- endif %}
     </table>
     <p class="stat-note">Firmware file: the <code>.ffw</code> downloaded on its own from the
-      <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console.</p>
+      <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console;
+      XL is Ferrite XL's. Console carries both, so its downloads can't be split by radio.</p>
 
     {%- if dl.length > 1 %}
     <h2>Downloads over time</h2>

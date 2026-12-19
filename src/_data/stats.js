@@ -112,12 +112,16 @@ async function fetchStats(saved) {
         n += a.download_count;
       }
     }
-    perRelease.push({ at: rel.published_at, date: rel.published_at.slice(0, 10), downloads: n });
+    perRelease.push({ at: rel.published_at, date: rel.published_at.slice(0, 10), version: rel.tag_name.replace(/^v/, ""), downloads: n });
   }
   perRelease.sort((a, b) => a.at.localeCompare(b.at));
 
   const fw = await get("https://api.github.com/repos/FerriteFW/ferrite/releases?per_page=100");
-  const ffw = fw.filter((r) => !r.draft && !r.prerelease && isPublic(r.tag_name)).flatMap((r) => r.assets).filter((a) => /\.ffw$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+  // The firmware files by flavour: ferrite-X.Y.Z.ffw the standard build, ferrite-xl-X.Y.Z.ffw Ferrite XL's.
+  const ffwFiles = fw.filter((r) => !r.draft && !r.prerelease && isPublic(r.tag_name)).flatMap((r) => r.assets).filter((a) => /\.ffw$/i.test(a.name));
+  const sum = (as) => as.reduce((s, a) => s + a.download_count, 0);
+  const ffwXl = sum(ffwFiles.filter((a) => /^ferrite-xl-/i.test(a.name)));
+  const ffw = sum(ffwFiles);
 
   const repo = await get("https://api.github.com/repos/FerriteFW/ferrite");
   const closedCount = (await get("https://api.github.com/search/issues?q=repo:FerriteFW/ferrite+is:issue+is:closed&per_page=1"))
@@ -138,6 +142,7 @@ async function fetchStats(saved) {
     downloads: consoleDownloads + ffw,
     consoleDownloads,
     ffwDownloads: ffw,
+    ffwXlDownloads: ffwXl,
     byPlatform,
     perRelease,
     releases: perRelease.length,
