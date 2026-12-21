@@ -53,15 +53,10 @@ description: "Ferrite in numbers: downloads by release and platform, GitHub star
       {%- for p, n in stats.byPlatform %}
       <tr><th scope="row">{{ p }}</th><td><span class="bar" style="width:{{ (n / top * 100) | round(1) }}%"></span></td><td class="n">{{ n | num }}</td></tr>
       {%- endfor %}
-      {%- set ffwStd = stats.ffwDownloads - (stats.ffwXlDownloads or 0) %}
-      <tr><th scope="row">Firmware file</th><td><span class="bar" style="width:{{ (ffwStd / top * 100) | round(1) }}%"></span></td><td class="n">{{ ffwStd | num }}</td></tr>
-      {%- if stats.ffwXlDownloads %}
-      <tr><th scope="row">Firmware file, XL</th><td><span class="bar" style="width:{{ (stats.ffwXlDownloads / top * 100) | round(1) }}%"></span></td><td class="n">{{ stats.ffwXlDownloads | num }}</td></tr>
-      {%- endif %}
+      <tr><th scope="row">Firmware file</th><td><span class="bar" style="width:{{ (stats.ffwDownloads / top * 100) | round(1) }}%"></span></td><td class="n">{{ stats.ffwDownloads | num }}</td></tr>
     </table>
     <p class="stat-note">Firmware file: the <code>.ffw</code> downloaded on its own from the
-      <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console;
-      XL is Ferrite XL's. Console carries both, so its downloads can't be split by radio.</p>
+      <a href="{{ site.SOURCE_URL }}/releases">firmware's releases</a>, for installing without the desktop Console (standard and Ferrite XL together).</p>
 
     {%- if dl.length > 1 %}
     <h2>Downloads over time</h2>
