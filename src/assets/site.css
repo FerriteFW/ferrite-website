@@ -311,3 +311,18 @@ html:not(.js) .ch-poster { display: block; width: 240px; height: 320px; border-r
 .chart-table td.n, .chart-table th.n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .stats h2 { margin-top: 1.6em; }
 .stat-grid .spark { display: block; width: 100%; height: 36px; margin-top: 6px; }
+
+/* A hidden-by-default section in a post (<details class="more">): a box that reads as clickable. */
+.more { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 2em 0; }
+.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; color: var(--sub); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary strong { color: var(--text); font-size: 1.05em; }
+.more > summary::after { content: "Show \25BE"; flex: none; font-family: var(--mono); font-size: 13px; color: var(--blue); border: 1px solid var(--blue-dim); border-radius: 999px; padding: 4px 12px; }
+.more[open] > summary::after { content: "Hide \25B4"; }
+.more > summary:hover::after, .more > summary:focus-visible::after { background: var(--blue-dim); }
+.more > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.more[open] > summary { border-bottom: 1px solid var(--line); }
+.more > :not(summary) { margin-left: 18px; margin-right: 18px; }
+.more > :last-child { margin-bottom: 18px; }
+.more > summary + * { margin-top: 16px; }
+.more table { display: block; overflow-x: auto; }
