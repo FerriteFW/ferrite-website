@@ -19,16 +19,24 @@ if (!existsSync(site)) {
   console.error("no _site/: run the Eleventy build first");
   process.exit(1);
 }
-// The guide's PDFs must be made from the pages beside them (tools/mkguide.py --site makes both; made-from.json says).
+// The guide's PDFs must be made from the pages beside them, and be the files mkguide.py checked (tools/mkguide.py --site
+// makes both; made-from.json says). It compared the menu tree's with the release's own menu, row by row.
 const manual = join(site, "manual");
+const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 const madeFrom = join(manual, "print", "made-from.json");
 const made = existsSync(madeFrom) ? JSON.parse(readFileSync(madeFrom, "utf8")) : {};
-for (const [pdf, page] of [["user-guide.pdf", "index.html"], ["quick-reference.pdf", "quick-reference.html"], ["shortcut-card.pdf", "shortcut-card.html"]]) {
-  const hash = createHash("sha256").update(readFileSync(join(manual, page))).digest("hex");
-  if (made[pdf] !== hash || !existsSync(join(manual, "print", pdf))) {
-    console.error(`manual/print/${pdf} isn't made from manual/${page}: run docs/tools/mkguide.py --site src/manual`);
+for (const [pdf, page] of [["user-guide.pdf", "index.html"], ["quick-reference.pdf", "quick-reference.html"], ["shortcut-card.pdf", "shortcut-card.html"], ["menu-tree.pdf", "menu-tree.html"]]) {
+  const file = join(manual, "print", pdf);
+  if (!existsSync(join(manual, page)) || made[pdf] !== sha256(join(manual, page)) || !existsSync(file) || made["pdf-sha256"]?.[pdf] !== sha256(file)) {
+    console.error(`manual/print/${pdf} isn't the one made from manual/${page}: run docs/tools/mkguide.py --site src/manual`);
     process.exit(1);
   }
+}
+// The menu tree is the guide's release's, not another's.
+const release = (page) => readFileSync(join(manual, page), "utf8").match(/<title>Ferrite [^<]*?(\d+\.\d+\.\d+)<\/title>/)?.[1];
+if (!release("index.html") || release("index.html") !== release("menu-tree.html")) {
+  console.error(`the guide is for Ferrite ${release("index.html")}, its menu tree for ${release("menu-tree.html")}`);
+  process.exit(1);
 }
 rmSync(dist, { recursive: true, force: true });
 const www = join(dist, "www");
