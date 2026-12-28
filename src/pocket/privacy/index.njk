@@ -28,8 +28,19 @@ description: "What Ferrite Pocket, the phone app for Ferrite radios, does with y
     <h3>Satellite data</h3>
     <p>Pocket downloads the same satellite file for everyone, at most once a day.</p>
 
+    <h3>New firmware</h3>
+    <p>While a radio is connected, Pocket asks GitHub for the latest Ferrite release, at most twice a day, to tell
+      you when there's a newer one for your radio. The request is the same for everyone and carries nothing about
+      you or your radio. You can turn it off in More.</p>
+
+    <h3>Settings lists</h3>
+    <p>To show your radio's settings, Pocket needs the list for its Ferrite version. It ships with the current
+      one; for another version it downloads that release's list from GitHub once and keeps it. The request names
+      only the version.</p>
+
     <h3>Hosting</h3>
-    <p>data.ferritefw.dev and ferritefw.dev are static sites hosted on GitHub Pages. GitHub, not Ferrite, runs those
+    <p>data.ferritefw.dev and ferritefw.dev are static sites hosted on GitHub Pages, and Ferrite's releases are on
+      GitHub too. GitHub, not Ferrite, runs those
       servers, and GitHub logs and stores every visitor's IP address for security (see
       <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">About
       GitHub Pages</a>). We have no access to those logs.</p>
