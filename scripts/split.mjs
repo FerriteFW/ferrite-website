@@ -3,7 +3,8 @@
 //   dist/blog/  blog.ferritefw.dev  the contents of /blog/, at its root, plus the shared assets it links to
 // Each gets its own CNAME file. Run after a production build (`npm run build` does both).
 
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +18,17 @@ const shared = ["assets", "favicon.ico", "favicon.svg", "apple-touch-icon.png"];
 if (!existsSync(site)) {
   console.error("no _site/: run the Eleventy build first");
   process.exit(1);
+}
+// The guide's PDFs must be made from the pages beside them (tools/mkguide.py --site makes both; made-from.json says).
+const manual = join(site, "manual");
+const madeFrom = join(manual, "print", "made-from.json");
+const made = existsSync(madeFrom) ? JSON.parse(readFileSync(madeFrom, "utf8")) : {};
+for (const [pdf, page] of [["user-guide.pdf", "index.html"], ["quick-reference.pdf", "quick-reference.html"], ["shortcut-card.pdf", "shortcut-card.html"]]) {
+  const hash = createHash("sha256").update(readFileSync(join(manual, page))).digest("hex");
+  if (made[pdf] !== hash || !existsSync(join(manual, "print", pdf))) {
+    console.error(`manual/print/${pdf} isn't made from manual/${page}: run docs/tools/mkguide.py --site src/manual`);
+    process.exit(1);
+  }
 }
 rmSync(dist, { recursive: true, force: true });
 const www = join(dist, "www");
