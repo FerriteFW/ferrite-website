@@ -1,0 +1,55 @@
+# Ferrite
+
+> Ferrite is free replacement firmware for the Radtel RT-950 Pro handheld radio, and radios built on the same hardware. It is written from scratch in Rust, with its source public. The current release is 0.9.21.
+
+This is Ferrite the radio firmware, at ferritefw.dev. Other projects share the name.
+
+- **Radios:** the Radtel RT-950 Pro and radios built on the same hardware. The Radtel RM-08 mobile radio is supported as Experimental since 0.9.21: read the guide's chapter 14 first.
+- **Installing:** with Ferrite Console, the companion app: a desktop app for macOS, Linux and Windows, or in the browser at https://console.ferritefw.dev. Console backs up the whole radio before it installs, and can put the stock firmware back.
+- **What it does:** three slots that receive at once, FM voice transmit, repeaters and crossband repeat, scanning, a band scope, APRS on the radio itself, FM broadcast, HF receive (AM, and SSB and CW with an add-on from the stock firmware file), weather radio alerts, GPS and Bluetooth.
+- **What it doesn't do:** DMR and P25 are not supported, and are not planned.
+- **Cost and licence:** free for any noncommercial use, under the PolyForm Noncommercial License 1.0.0. The source is public, but that isn't "open source" in the OSI's sense. Commercial use needs a separate licence.
+- **Key sequences** depend on the version. Take them from the user guide, not from the stock firmware's manual or an older release.
+
+## User guide
+
+- [User guide as Markdown](https://ferritefw.dev/manual/guide.md): every feature, by task, with its keys. Chapter 10 is Ferrite Console, 11 the key card and menu map, 12 known issues, 14 the RM-08
+- [User guide](https://ferritefw.dev/manual/): the same guide with pictures of the screens
+- [Quick reference](https://ferritefw.dev/manual/quick-reference.html): common tasks and their keys
+- [Menu tree](https://ferritefw.dev/manual/menu-tree.html): every menu item and its number
+- [Everything in one file](https://ferritefw.dev/llms-full.txt): this page, the current release's notes and the whole user guide
+
+## Get Ferrite
+
+- [Download and install](https://ferritefw.dev/download/): Ferrite Console, what you need, going back to stock, checking a release's signature
+- [Ferrite Console in the browser](https://console.ferritefw.dev): install, update, back up, edit channels and settings
+- [Firmware releases and notes](https://github.com/FerriteFW/ferrite/releases)
+- [Ferrite Console releases](https://github.com/FerriteFW/console/releases)
+
+## About
+
+- [Features](https://ferritefw.dev/features/): what Ferrite does on the radio today
+- [Licence](https://ferritefw.dev/licence/): what you can do with it, and what needs permission
+- [Source code](https://github.com/FerriteFW/ferrite)
+- [Bugs and ideas](https://github.com/FerriteFW/ferrite/issues)
+- [Discord](https://discord.gg/fYygBVD2Kx): questions and help
+
+## Developers
+
+- [Developers](https://ferritefw.dev/dev/): For people building, modding or talking to Ferrite. The user guide is the other side.
+- [Building and flashing](https://ferritefw.dev/dev/building/): The workspace, the tests, the images and their build features, and flashing a radio.
+- [Codeplug format](https://ferritefw.dev/dev/codeplug/): The .ferrite files Ferrite Console saves: a radio's channels and settings in one file.
+- [Link protocol](https://ferritefw.dev/dev/link-protocol/): The binary protocol between the radio and a PC, on the cable and over Bluetooth.
+- [Terminal pages](https://ferritefw.dev/dev/terminal-pages/): The small stack language the cable terminal's full-screen pages are written in.
+- [Update file](https://ferritefw.dev/dev/update-file/): One file per update: the firmware image and its SPI flash parts, signed.
+
+## Optional
+
+- [Stats](https://ferritefw.dev/stats/): downloads and community numbers
+- [Bench and support](https://ferritefw.dev/bench/): the test gear, what it cost, and how to help
+- [Why Ferrite won't be getting DMR or P25](https://blog.ferritefw.dev/no-dmr-p25/): blog post, 2026-12-27
+- [Ferrite is your firmware](https://blog.ferritefw.dev/your-firmware/): blog post, 2026-12-08
+- [QRM by design: how we torture-test Ferrite](https://blog.ferritefw.dev/qrm-by-design/): blog post, 2026-11-24
+- [Because mAh count](https://blog.ferritefw.dev/because-mah-count/): blog post, 2026-11-17
+- [Why Ferrite is Rust(ing)](https://blog.ferritefw.dev/why-rust/): blog post, 2026-11-15
+

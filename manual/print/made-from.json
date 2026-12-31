@@ -1,0 +1,12 @@
+{
+ "user-guide.pdf": "55d73139907fa60637e0eb2929f957793db30f7c4602571574f9023f02b675d7",
+ "quick-reference.pdf": "23bb5b0f217be8253caab0e9dd08bc9995a3c5f8a11def0dc19c90abde16644b",
+ "shortcut-card.pdf": "47f76ebfc357275f47ff8efc07cdde3cc47fe3c16ed0301d7ad7590131c522b2",
+ "menu-tree.pdf": "8cd76a1bd5912cc50be5f9b5cdb8e3dfbec36ec889b481505666aca80695c082",
+ "pdf-sha256": {
+  "user-guide.pdf": "289df0d8e11968af82e9c402ab787fb533c9bfe3073fbcba7689b484e3d726a0",
+  "quick-reference.pdf": "9466de7fc34022b6809675d32db863051a70a6b1461e043a9705e9976cac369f",
+  "shortcut-card.pdf": "0a93ecf74295fe617655ba060bef9a2ffee95e5f438ae30223b1ce43bd5f9972",
+  "menu-tree.pdf": "0947e7e289d9b863de497577cdbded32d169574ef5e29b6d917922c80cbf0d6f"
+ }
+}
