@@ -1,12 +1,12 @@
 {
- "user-guide.pdf": "56953fa2d7201039c0edb94d006f3d9bacb3b6d2b31ab9484bb7da12b0a6b157",
- "quick-reference.pdf": "731830d0da8cbd013abc1436695c338d244dfb16a5df971d57ff2092cfce2442",
- "shortcut-card.pdf": "54e8f44f2a7a66ad73bd90cda00a6c0085284d05cd408ca77088256a48cd786f",
- "menu-tree.pdf": "1078be89b32aa7572a0e922a8d32dd6310f532301750601b5783b07302a3cd85",
+ "user-guide.pdf": "55d73139907fa60637e0eb2929f957793db30f7c4602571574f9023f02b675d7",
+ "quick-reference.pdf": "23bb5b0f217be8253caab0e9dd08bc9995a3c5f8a11def0dc19c90abde16644b",
+ "shortcut-card.pdf": "47f76ebfc357275f47ff8efc07cdde3cc47fe3c16ed0301d7ad7590131c522b2",
+ "menu-tree.pdf": "8cd76a1bd5912cc50be5f9b5cdb8e3dfbec36ec889b481505666aca80695c082",
  "pdf-sha256": {
-  "user-guide.pdf": "d57e477f4537a35f8970afb1beba10a46cabf97230bab9215b5aae736f3a4505",
-  "quick-reference.pdf": "65fab25eccd1ef1a655b55ec8582484c0a0357a51991ead27361724b030b79d8",
-  "shortcut-card.pdf": "0bf14145bf0837acf19466c0758a1cf2ea73e8e1db54ec53efe7a68ab2bee3fd",
-  "menu-tree.pdf": "14b1c2d2923c026657ab45b3be25ce2e4aefeaf5259f69823e027d97f3135c57"
+  "user-guide.pdf": "289df0d8e11968af82e9c402ab787fb533c9bfe3073fbcba7689b484e3d726a0",
+  "quick-reference.pdf": "9466de7fc34022b6809675d32db863051a70a6b1461e043a9705e9976cac369f",
+  "shortcut-card.pdf": "0a93ecf74295fe617655ba060bef9a2ffee95e5f438ae30223b1ce43bd5f9972",
+  "menu-tree.pdf": "0947e7e289d9b863de497577cdbded32d169574ef5e29b6d917922c80cbf0d6f"
  }
 }
