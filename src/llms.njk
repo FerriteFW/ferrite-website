@@ -1,0 +1,40 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{% include "llms/about.njk" %}
+## User guide
+
+- [User guide as Markdown]({{ site.absolute.www }}/manual/guide.md): every feature, by task, with its keys. Chapter 10 is Ferrite Console, 11 the key card and menu map, 12 known issues, 14 the RM-08
+- [User guide]({{ site.absolute.www }}/manual/): the same guide with pictures of the screens
+- [Quick reference]({{ site.absolute.www }}/manual/quick-reference.html): common tasks and their keys
+- [Menu tree]({{ site.absolute.www }}/manual/menu-tree.html): every menu item and its number
+- [Everything in one file]({{ site.absolute.www }}/llms-full.txt): this page, the current release's notes and the whole user guide
+
+## Get Ferrite
+
+- [Download and install]({{ site.absolute.www }}/download/): Ferrite Console, what you need, going back to stock, checking a release's signature
+- [Ferrite Console in the browser](https://console.ferritefw.dev): install, update, back up, edit channels and settings
+- [Firmware releases and notes](https://github.com/FerriteFW/ferrite/releases)
+- [Ferrite Console releases](https://github.com/FerriteFW/console/releases)
+
+## About
+
+- [Features]({{ site.absolute.www }}/features/): what Ferrite does on the radio today
+- [Licence]({{ site.absolute.www }}/licence/): what you can do with it, and what needs permission
+- [Source code](https://github.com/FerriteFW/ferrite)
+- [Bugs and ideas](https://github.com/FerriteFW/ferrite/issues)
+- [Discord]({{ site.discord }}): questions and help
+
+## Developers
+{% for p in collections.all | sort(false, false, "url") %}{% if p.url and p.url.startsWith("/dev/") %}
+- [{{ p.data.title | replace(" · Developers", "") | safe }}]({{ site.absolute.www }}{{ p.url }}): {{ p.data.description | safe }}{% endif %}{% endfor %}
+
+## Optional
+
+- [Stats]({{ site.absolute.www }}/stats/): downloads and community numbers
+- [Bench and support]({{ site.absolute.www }}/bench/): the test gear, what it cost, and how to help
+{%- for p in collections.posts %}
+- [{{ p.data.title | safe }}]({{ p.url | blogAbs }}): blog post, {{ p.date | isoDate }}
+{%- endfor %}
+
